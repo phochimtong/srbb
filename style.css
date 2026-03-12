@@ -1,0 +1,170 @@
+body{
+
+margin:0;
+padding:0;
+
+background:linear-gradient(135deg,#ffd8f9,#eedfeb,#ffd8f9);
+
+color:white;
+font-family:monospace;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:100vh;
+
+overflow:hidden;
+
+}
+
+/* text container */
+
+.container{
+
+max-width:600px;
+
+text-align:center;
+
+padding:30px;
+
+}
+
+/* text */
+
+#text{
+
+font-size:18px;
+
+line-height:1.7;
+
+}
+
+/* photos */
+
+.photo{
+
+position:absolute;
+
+width:120px;
+
+animation:tilt 6s ease-in-out infinite;
+
+}
+
+/* photo image */
+
+.photo img{
+
+width:100%;
+
+border-radius:15px;
+
+box-shadow:0 0 20px rgba(0,0,0,0.7);
+
+transition:transform 0.4s;
+
+}
+
+/* hover zoom */
+
+.photo img:hover{
+
+transform:scale(1.2);
+
+}
+
+/* positions */
+
+.top-left{
+top:40px;
+left:40px;
+}
+
+.top-right{
+top:40px;
+right:40px;
+}
+
+.bottom-left{
+bottom:40px;
+left:40px;
+}
+
+.bottom-right{
+bottom:40px;
+right:40px;
+}
+
+/* tilt animation */
+
+@keyframes tilt{
+
+0%{
+transform:rotate(-45deg);
+}
+
+50%{
+transform:rotate(45deg);
+}
+
+100%{
+transform:rotate(-45deg);
+}
+
+}
+
+/* sparkle */
+
+.photo::after{
+
+content:"✨";
+
+position:absolute;
+
+top:-10px;
+right:-10px;
+
+font-size:20px;
+
+animation:sparkle 2s infinite;
+
+}
+
+@keyframes sparkle{
+
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+
+}
+
+/* heart */
+
+.heart{
+
+position:fixed;
+
+top:-20px;
+
+pointer-events:none;
+
+animation-name:fall;
+
+animation-timing-function:linear;
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+
+}
