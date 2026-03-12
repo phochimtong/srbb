@@ -27,10 +27,11 @@ setTimeout(typing,delay);
 }
 
 typing();
+document.addEventListener("click", () => {
+  document.querySelector("audio").play();
+});
 
-
-
-/* heart rain */
+/* Cơn mưa trái tim */
 
 function createHeart(){
 
@@ -55,5 +56,6 @@ heart.remove();
 },7000);
 
 }
+
 
 setInterval(createHeart,150);
